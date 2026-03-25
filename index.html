@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOIX ÉGALES – Parce que chaque voix compte</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose:    #E8476A;
+    --gold:    #F5C842;
+    --teal:    #2EC4B6;
+    --deep:    #1A1033;
+    --cream:   #FDF6EC;
+    --lavender:#C9B8E8;
+    --white:   #FFFFFF;
+    --shadow:  0 8px 40px rgba(26,16,51,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ======= NAV ======= */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--deep);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--rose); }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    transition: all .2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--rose);
+    color: #fff;
+  }
+  .btn-primary {
+    background: var(--rose);
+    color: #fff;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: 25px;
+    transition: all .2s;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .btn-primary:hover { background: #d0304f; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,71,106,0.35); }
+  .btn-outline {
+    background: transparent;
+    color: var(--rose);
+    border: 2px solid var(--rose);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 1.3rem;
+    border-radius: 25px;
+    transition: all .2s;
+  }
+  .btn-outline:hover { background: var(--rose); color: #fff; }
+
+  /* ======= SECTIONS ======= */
+  section { padding-top: 64px; }
+  #login { display: none; }
+  #login.active { display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1000; background: rgba(26,16,51,0.8); }
+
+  /* ======= HERO ======= */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--deep) 0%, #2d1b69 50%, #1a1033 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    position: relative; overflow: hidden;
+    padding-top: 64px;
+  }
+  .hero-bg-circles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .circle {
+    position: absolute; border-radius: 50%;
+    opacity: 0.08;
+    animation: float 8s ease-in-out infinite;
+  }
+  .c1 { width: 500px; height: 500px; background: var(--rose); top: -150px; left: -150px; animation-delay: 0s; }
+  .c2 { width: 300px; height: 300px; background: var(--teal); bottom: -50px; right: 10%; animation-delay: 3s; }
+  .c3 { width: 200px; height: 200px; background: var(--gold); top: 30%; right: -50px; animation-delay: 1.5s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+
+  .hero-tag {
+    background: rgba(245,200,66,0.15);
+    border: 1px solid rgba(245,200,66,0.4);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title .accent { color: var(--rose); font-style: italic; }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-desc {
+    max-width: 560px;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .stat-label { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 0.2rem; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ======= CONSEILS ======= */
+  #conseils { background: var(--cream); padding-bottom: 5rem; }
+  .section-header {
+    text-align: center;
+    padding: 4rem 2rem 2.5rem;
+  }
+  .section-tag {
+    display: inline-block;
+    background: var(--rose);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--deep);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+  .section-sub {
+    color: #666;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:4px;
+    background: var(--rose);
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 16px 50px rgba(26,16,51,0.18); }
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .icon-rose { background: rgba(232,71,106,0.12); }
+  .icon-teal { background: rgba(46,196,182,0.12); }
+  .icon-gold { background: rgba(245,200,66,0.15); }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    color: var(--deep);
+  }
+  .card-text { color: #666; line-height: 1.7; font-size: 0.92rem; }
+  .card-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+  .tag-rose { background: rgba(232,71,106,0.1); color: var(--rose); }
+  .tag-teal { background: rgba(46,196,182,0.1); color: #1e9e94; }
+  .tag-gold { background: rgba(245,200,66,0.15); color: #b89a00; }
+
+  /* ======= TÉMOIGNAGES ======= */
+  #temoignages { background: #F0EBF8; padding-bottom: 5rem; }
+  .temo-list {
+    max-width: 800px; margin: 0 auto; padding: 0 2rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .temo-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem 2.25rem;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--lavender);
+    transition: transform .2s;
+    position: relative;
+  }
+  .temo-card:hover { transform: translateX(4px); }
+  .temo-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .av-rose { background: rgba(232,71,106,0.15); color: var(--rose); }
+  .av-teal { background: rgba(46,196,182,0.15); color: #1e9e94; }
+  .av-gold { background: rgba(245,200,66,0.2); color: #b89a00; }
+  .av-purple { background: rgba(201,184,232,0.3); color: #7c5cbf; }
+  .temo-meta { flex: 1; }
+  .temo-name { font-weight: 600; font-size: 1rem; color: var(--deep); }
+  .temo-info { color: #999; font-size: 0.8rem; margin-top: 0.1rem; }
+  .temo-text { color: #444; line-height: 1.75; font-size: 0.95rem; font-style: italic; }
+  .temo-text::before { content: '\201C'; color: var(--lavender); font-size: 2rem; line-height: 0; vertical-align: -0.5rem; margin-right: 0.25rem; font-family: 'Playfair Display', serif; }
+  .temo-actions {
+    display: flex; align-items: center; gap: 1rem;
+    margin-top: 1.25rem; padding-top: 1rem;
+    border-top: 1px solid #f0edf8;
+  }
+  .temo-btn {
+    background: none; border: none; cursor: pointer;
+    color: #999; font-size: 0.83rem; font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 0.3rem;
+    padding: 0.3rem 0.6rem; border-radius: 8px;
+    transition: all .15s;
+  }
+  .temo-btn:hover { background: rgba(232,71,106,0.08); color: var(--rose); }
+  .like-btn.liked { color: var(--rose); }
+
+  /* FORM TÉMOIGNAGE */
+  .temo-form-box {
+    max-width: 800px; margin: 2rem auto 0; padding: 0 2rem;
+  }
+  .temo-form {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem 2.25rem;
+    box-shadow: var(--shadow);
+  }
+  .temo-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+    color: var(--deep);
+  }
+  .form-row { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .form-row input, .form-row select { flex: 1; min-width: 150px; }
+  .form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #E8E4F0;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--deep);
+    background: #FAFAFA;
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-control:focus { border-color: var(--rose); background: #fff; }
+  textarea.form-control { resize: vertical; min-height: 100px; }
+  .form-mb { margin-bottom: 1rem; }
+  .success-msg {
+    display: none;
+    background: rgba(46,196,182,0.1);
+    color: #1e9e94;
+    border: 1px solid rgba(46,196,182,0.3);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  /* ======= COMMENTAIRES ======= */
+  #experiences {
+    background: var(--cream);
+    padding-bottom: 5rem;
+  }
+  .exp-container { max-width: 800px; margin: 0 auto; padding: 0 2rem; }
+  .comment-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(26,16,51,0.08);
+    margin-bottom: 1rem;
+  }
+  .comment-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .comment-text { color: #555; line-height: 1.7; font-size: 0.92rem; }
+  .comment-time { color: #bbb; font-size: 0.75rem; }
+  .replies { margin-left: 2rem; margin-top: 0.75rem; border-left: 2px solid #f0edf8; padding-left: 1rem; }
+  .reply-card { background: #FAFAFA; border-radius: 12px; padding: 1rem; margin-bottom: 0.5rem; }
+  .reply-input-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+  .reply-input {
+    flex: 1;
+    padding: 0.55rem 0.9rem;
+    border: 1.5px solid #E8E4F0;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+  }
+  .reply-input:focus { border-color: var(--rose); }
+  .reply-send {
+    background: var(--rose); color: #fff; border: none;
+    border-radius: 20px; padding: 0.55rem 1.2rem;
+    cursor: pointer; font-size: 0.85rem; font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+  }
+  .new-exp-form {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+  }
+  .new-exp-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1.25rem; }
+
+  /* ======= QUIZ ======= */
+  #quiz {
+    background: linear-gradient(160deg, #1A1033 0%, #2d1b69 100%);
+    min-height: calc(100vh - 64px);
+    padding-bottom: 5rem;
+  }
+  #quiz .section-header { color: var(--white); }
+  #quiz .section-title { color: var(--white); }
+  #quiz .section-sub { color: rgba(255,255,255,0.6); }
+  .quiz-box {
+    max-width: 680px; margin: 0 auto; padding: 0 2rem;
+  }
+  .quiz-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+  }
+  .quiz-progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 2rem;
+  }
+  .quiz-counter { color: rgba(255,255,255,0.4); font-size: 0.8rem; margin-bottom: 0.75rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.75rem; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    color: rgba(255,255,255,0.85);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all .2s;
+    text-align: left;
+  }
+  .quiz-opt:hover { background: rgba(232,71,106,0.15); border-color: var(--rose); color: #fff; }
+  .quiz-opt.correct { background: rgba(46,196,182,0.2); border-color: var(--teal); color: #fff; }
+  .quiz-opt.wrong { background: rgba(232,71,106,0.2); border-color: var(--rose); color: #fff; }
+  .quiz-feedback {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .feedback-correct { background: rgba(46,196,182,0.15); color: #5ee8df; border: 1px solid rgba(46,196,182,0.3); }
+  .feedback-wrong { background: rgba(232,71,106,0.12); color: #f4889d; border: 1px solid rgba(232,71,106,0.25); }
+  .quiz-next {
+    margin-top: 1.5rem;
+    display: none;
+  }
+  .quiz-result {
+    text-align: center; padding: 1rem;
+  }
+  .quiz-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .quiz-score-label { color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; }
+  .quiz-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--rose), #c42b58);
+    color: #fff;
+    border-radius: 50px;
+    padding: 0.6rem 1.8rem;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  /* ======= TOAST ======= */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--deep);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    display: flex; align-items: center; gap: 0.75rem;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.35s ease;
+    z-index: 999;
+    max-width: 320px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { font-size: 1.3rem; }
+
+  /* ======= FOOTER ======= */
+  footer {
+    background: var(--deep);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--gold); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--lavender); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links a { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
+    .hero-stats { gap: 1.5rem; }
+    .stat-num { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Voix <span>Égales</span></div>
+  <div class="nav-links" style="align-items: center;">
+    <span id="navGreeting" style="color:var(--gold);font-size:0.9rem;font-weight:600;margin-right:0.75rem;display:none;"></span>
+    <a href="#home" class="active">Accueil</a>
+    <a href="#conseils">Conseils</a>
+    <a href="#temoignages">Témoignages</a>
+    <a href="#experiences">Expériences</a>
+    <a href="#quiz">Quiz</a>
+    <a href="javascript:void(0)" id="navLoginBtn" onclick="showLogin()">Connexion</a>
+    <a href="javascript:void(0)" id="navLogoutBtn" onclick="logout()" style="display:none; background:rgba(255,255,255,0.1);">Déconnexion</a>
+  </div>
+</nav>
+
+<!-- ===== LOGIN ===== -->
+<section id="login">
+  <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%">
+    <div style="background:var(--white); border-radius: 20px; padding: 3rem 2.5rem; box-shadow: var(--shadow); text-align: center; max-width: 400px; width: 90%; position:relative;">
+      <button onclick="hideLogin()" style="position:absolute; top:15px; right:15px; border:none; background:none; font-size:1.5rem; cursor:pointer; color:var(--deep);">&times;</button>
+      <div class="card-icon icon-rose" style="margin: 0 auto 1.5rem;">👋</div>
+      <h2 class="section-title" style="font-size: 2rem; margin-bottom: 0.5rem;">Connexion</h2>
+      <p style="color:#666; font-size: 0.95rem; margin-bottom: 2rem;">Rejoignez la communauté <strong>VOIX ÉGALES</strong> pour partager votre expérience.</p>
+      <div style="display:flex; flex-direction:column; gap:1.25rem;">
+        <input type="email" class="form-control" id="loginEmail" placeholder="Votre adresse e-mail" />
+        <input type="text" class="form-control" id="loginName" placeholder="Votre nom d'utilisateur" onkeydown="if(event.key==='Enter') login()" />
+        <button class="btn-primary" style="justify-content:center; width:100%; padding:0.8rem;" onclick="login()">Se connecter</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOME ===== -->
+<section id="home">
+  <div class="hero-bg-circles">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+  </div>
+  <div class="hero-tag">✨ Plateforme de sensibilisation</div>
+  <h1 class="hero-title">VOIX <span class="accent">ÉGALES</span></h1>
+  <p class="hero-subtitle">« Parce que chaque voix compte »</p>
+  <p class="hero-desc">Un espace où chacun peut partager des conseils, raconter des expériences et participer à des discussions pour promouvoir l'égalité entre les sexes.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="window.location.href='#temoignages'">📖 Lire des témoignages</button>
+    <button class="btn-outline" style="border-color:#fff;color:#fff" onclick="window.location.href='#quiz'">🎯 Faire le quiz</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">1200+</div><div class="stat-label">Membres actifs</div></div>
+    <div class="stat"><div class="stat-num">340</div><div class="stat-label">Témoignages</div></div>
+    <div class="stat"><div class="stat-num">89%</div><div class="stat-label">Se sentent entendus</div></div>
+  </div>
+</section>
+
+<!-- ===== CONSEILS ===== -->
+<section id="conseils">
+  <div class="section-header">
+    <div class="section-tag">💡 Conseils</div>
+    <h2 class="section-title">Agir pour l'Égalité</h2>
+    <p class="section-sub">Des conseils pratiques pour faire avancer l'égalité au quotidien, dans tous les domaines de vie.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon icon-rose">💼</div>
+      <span class="card-tag tag-rose">Travail</span>
+      <h3 class="card-title">Négocier son salaire avec confiance</h3>
+      <p class="card-text">Les femmes négocient moins souvent leurs salaires. Renseignez-vous sur les grilles salariales, préparez vos arguments et n'hésitez pas à demander ce que vous méritez. La confiance s'apprend !</p>
+    </div>
+    <div class="card" style="--card-color:var(--teal)">
+      <div class="card-icon icon-teal">📚</div>
+      <span class="card-tag tag-teal">Éducation</span>
+      <h3 class="card-title">Encourager les filles dans les sciences</h3>
+      <p class="card-text">Les stéréotypes de genre influencent les choix d'orientation. Parlez à votre entourage des modèles féminins dans les STEM. Chaque encouragement compte pour briser ce plafond de verre.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-gold">🏠</div>
+      <span class="card-tag tag-gold">Famille</span>
+      <h3 class="card-title">Partager les tâches ménagères équitablement</h3>
+      <p class="card-text">Le travail domestique non rémunéré repose encore souvent sur les femmes. Discutez ouvertement de la répartition des tâches et mettez en place un système juste pour toute la famille.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-rose">🗳️</div>
+      <span class="card-tag tag-rose">Politique</span>
+      <h3 class="card-title">S'engager en politique locale</h3>
+      <p class="card-text">La parité dans les instances de décision est essentielle. Renseignez-vous sur les conseils municipaux, les associations de quartier. Votre voix et votre présence sont indispensables !</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-teal">🤝</div>
+      <span class="card-tag tag-teal">Société</span>
+      <h3 class="card-title">Réagir face aux commentaires sexistes</h3>
+      <p class="card-text">Face à une remarque sexiste, vous pouvez interpeller calmement : "Pourquoi tu dis ça ?" ou "Ce commentaire est inapproprié." Agir, même petitement, change les choses progressivement.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-gold">🌟</div>
+      <span class="card-tag tag-gold">Inspiration</span>
+      <h3 class="card-title">Trouver et devenir un modèle inspirant</h3>
+      <p class="card-text">Identifiez des femmes leaders dans votre domaine et partagez leur parcours. Mentorer des jeunes filles est l'un des actes les plus puissants pour l'égalité des générations à venir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TÉMOIGNAGES ===== -->
+<section id="temoignages">
+  <div class="section-header">
+    <div class="section-tag">💬 Témoignages</div>
+    <h2 class="section-title">Des Voix qui Comptent</h2>
+    <p class="section-sub">Des histoires vraies partagées par notre communauté. Chaque témoignage est une lumière pour les autres.</p>
+  </div>
+
+  <div class="temo-list" id="temoList">
+    <div class="temo-card">
+      <div class="temo-header">
+        <div class="avatar av-rose">A</div>
+        <div class="temo-meta">
+          <div class="temo-name">Amina K.</div>
+          <div class="temo-info">Ingénieure · Dakar · il y a 2 jours</div>
+        </div>
+      </div>
+      <p class="temo-text">J'ai longtemps cru que l'ingénierie n'était pas pour moi. On me disait que les maths, c'était pour les garçons. Aujourd'hui, je dirige une équipe de 12 personnes. Si je l'ai fait, vous le pouvez aussi.</p>
+      <div class="temo-actions">
+        <button class="temo-btn like-btn" onclick="toggleLike(this, 'temo1')">❤️ <span>47 J'aime</span></button>
+        <button class="temo-btn" onclick="toggleReply(this)">💬 Commenter</button>
+        <button class="temo-btn" onclick="shareContent(this)">🔗 Partager</button>
+      </div>
+    </div>
+
+    <div class="temo-card">
+      <div class="temo-header">
+        <div class="avatar av-teal">M</div>
+        <div class="temo-meta">
+          <div class="temo-name">Marc D.</div>
+          <div class="temo-info">Enseignant · Paris · il y a 5 jours</div>
+        </div>
+      </div>
+      <p class="temo-text">En tant qu'homme, j'ai compris que l'égalité m'implique aussi. J'ai changé ma façon d'enseigner pour encourager autant les filles que les garçons à prendre la parole. Le changement commence en classe.</p>
+      <div class="temo-actions">
+        <button class="temo-btn like-btn" onclick="toggleLike(this, 'temo2')">❤️ <span>31 J'aime</span></button>
+        <button class="temo-btn" onclick="toggleReply(this)">💬 Commenter</button>
+        <button class="temo-btn" onclick="shareContent(this)">🔗 Partager</button>
+      </div>
+    </div>
+
+    <div class="temo-card">
+      <div class="temo-header">
+        <div class="avatar av-gold">F</div>
+        <div class="temo-meta">
+          <div class="temo-name">Fatou N.</div>
+          <div class="temo-info">Étudiante en droit · Bruxelles · il y a 1 semaine</div>
+        </div>
+      </div>
+      <p class="temo-text">À 19 ans, j'ai osé prendre la parole dans un débat public face à des hommes plus âgés. Ils ont essayé de m'interrompre. J'ai continué. Cette expérience m'a transformée. N'ayez jamais honte de votre voix.</p>
+      <div class="temo-actions">
+        <button class="temo-btn like-btn" onclick="toggleLike(this, 'temo3')">❤️ <span>68 J'aime</span></button>
+        <button class="temo-btn" onclick="toggleReply(this)">💬 Commenter</button>
+        <button class="temo-btn" onclick="shareContent(this)">🔗 Partager</button>
+      </div>
+    </div>
+
+    <div class="temo-card">
+      <div class="temo-header">
+        <div class="avatar av-purple">S</div>
+        <div class="temo-meta">
+          <div class="temo-name">Sophie R.</div>
+          <div class="temo-info">Cheffe d'entreprise · Lyon · il y a 2 semaines</div>
+        </div>
+      </div>
+      <p class="temo-text">J'ai créé mon entreprise après avoir été refusée pour une promotion au profit d'un collègue moins qualifié. Aujourd'hui j'emploie 20 personnes, dont 60 % de femmes en postes de direction.</p>
+      <div class="temo-actions">
+        <button class="temo-btn like-btn" onclick="toggleLike(this, 'temo4')">❤️ <span>102 J'aime</span></button>
+        <button class="temo-btn" onclick="toggleReply(this)">💬 Commenter</button>
+        <button class="temo-btn" onclick="shareContent(this)">🔗 Partager</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulaire ajout témoignage -->
+  <div class="temo-form-box">
+    <div class="temo-form">
+      <h3>✍️ Partager votre témoignage</h3>
+      <div class="form-row">
+        <input class="form-control" id="temoPrenom" placeholder="Votre prénom" />
+        <input class="form-control" id="temoVille" placeholder="Votre ville" />
+        <select class="form-control" id="temoProfil">
+          <option value="">Votre profil</option>
+          <option>Étudiant·e</option>
+          <option>Professionnel·le</option>
+          <option>Parent</option>
+          <option>Militant·e</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-mb">
+        <textarea class="form-control" id="temoText" placeholder="Racontez votre expérience, votre parcours, un moment qui vous a marqué…" rows="4"></textarea>
+      </div>
+      <button class="btn-primary" onclick="submitTemo()">Publier mon témoignage ✨</button>
+      <div class="success-msg" id="temoSuccess">🎉 Merci ! Votre témoignage a été ajouté avec succès.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPÉRIENCES & COMMENTAIRES ===== -->
+<section id="experiences">
+  <div class="section-header">
+    <div class="section-tag">🌍 Expériences</div>
+    <h2 class="section-title">La Parole est à Vous</h2>
+    <p class="section-sub">Partagez vos expériences, réagissez à celles des autres. Ensemble, construisons un dialogue ouvert.</p>
+  </div>
+  <div class="exp-container">
+    <!-- Nouvelle expérience -->
+    <div class="new-exp-form">
+      <h3>💬 Partager une expérience</h3>
+      <div class="form-row">
+        <input class="form-control" id="expPrenom" placeholder="Votre prénom" />
+        <select class="form-control" id="expTheme">
+          <option value="">Thème</option>
+          <option>🏫 Éducation</option>
+          <option>💼 Travail</option>
+          <option>🏠 Famille</option>
+          <option>🌐 Société</option>
+          <option>💪 Empowerment</option>
+        </select>
+      </div>
+      <div class="form-mb">
+        <textarea class="form-control" id="expText" placeholder="Décrivez votre expérience ou partagez votre avis…" rows="3"></textarea>
+      </div>
+      <button class="btn-primary" onclick="addComment()">Publier 🚀</button>
+    </div>
+
+    <!-- Commentaires -->
+    <div id="commentsList">
+      <div class="comment-card">
+        <div class="comment-header">
+          <div class="avatar av-rose" style="width:40px;height:40px;font-size:1rem">L</div>
+          <div>
+            <div class="temo-name">Lyss L.</div>
+            <div class="comment-time">💼 Travail · il y a 3h</div>
+          </div>
+        </div>
+        <p class="comment-text">J'ai remarqué que dans mon équipe, les femmes parlent moins en réunion. J'ai commencé à solliciter explicitement leurs avis. Le changement est énorme : les meilleures idées venaient d'elles !</p>
+        <div class="temo-actions" style="padding-top:0.75rem;border-top:1px solid #f0edf8;margin-top:0.75rem">
+          <button class="temo-btn like-btn" onclick="toggleLike(this)">❤️ <span>12 J'aime</span></button>
+          <button class="temo-btn" onclick="showReplyBox(this)">💬 Répondre</button>
+        </div>
+        <div class="replies" style="display:none">
+          <div class="reply-input-row">
+            <input class="reply-input" placeholder="Votre réponse…" />
+            <button class="reply-send" onclick="sendReply(this)">Envoyer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-card">
+        <div class="comment-header">
+          <div class="avatar av-teal" style="width:40px;height:40px;font-size:1rem">K</div>
+          <div>
+            <div class="temo-name">Karim B.</div>
+            <div class="comment-time">🌐 Société · il y a 1j</div>
+          </div>
+        </div>
+        <p class="comment-text">L'égalité n'est pas une menace pour les hommes, c'est une opportunité pour tous. Mon rôle de père a changé quand j'ai compris ça. Je suis plus présent, plus épanoui.</p>
+        <div class="temo-actions" style="padding-top:0.75rem;border-top:1px solid #f0edf8;margin-top:0.75rem">
+          <button class="temo-btn like-btn" onclick="toggleLike(this)">❤️ <span>28 J'aime</span></button>
+          <button class="temo-btn" onclick="showReplyBox(this)">💬 Répondre</button>
+        </div>
+        <div class="replies" style="display:none">
+          <div class="reply-card"><div style="font-size:0.8rem;font-weight:600;margin-bottom:0.35rem">Amina K.</div><p style="font-size:0.85rem;color:#555">Merci pour ce message ! C'est tellement important que les hommes s'impliquent dans ce combat 🙌</p></div>
+          <div class="reply-input-row">
+            <input class="reply-input" placeholder="Votre réponse…" />
+            <button class="reply-send" onclick="sendReply(this)">Envoyer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(245,200,66,0.2);color:var(--gold);border:1px solid rgba(245,200,66,0.3)">🎯 Quiz</div>
+    <h2 class="section-title">Testez vos Connaissances</h2>
+    <p class="section-sub">5 questions pour explorer vos connaissances sur l'égalité des sexes dans le monde.</p>
+  </div>
+  <div class="quiz-box">
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgress" style="width:0%"></div></div>
+      <div id="quizContent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>VOIX ÉGALES</strong> · Créé par Lyss Laure IRAGANJE · « Parce que chaque voix compte »</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastMsg">Message</span>
+</div>
+
+<script>
+// ---- NAV & AUTH ----
+function showLogin() {
+  document.getElementById('login').classList.add('active');
+}
+function hideLogin() {
+  document.getElementById('login').classList.remove('active');
+}
+function login() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const name = document.getElementById('loginName').value.trim();
+  if(!email || !name) { showToast('Veuillez remplir votre e-mail et votre nom d\'utilisateur.','⚠️'); return; }
+  document.getElementById('navLoginBtn').style.display = 'none';
+  const greeting = document.getElementById('navGreeting');
+  greeting.textContent = 'Bonjour, ' + name + ' !';
+  greeting.style.display = 'inline-block';
+  document.getElementById('navLogoutBtn').style.display = 'inline-block';
+  hideLogin();
+  showToast('Bienvenue ' + name + ' !', '👋');
+}
+function logout() {
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginName').value = '';
+  document.getElementById('navLoginBtn').style.display = 'inline-block';
+  document.getElementById('navGreeting').style.display = 'none';
+  document.getElementById('navLogoutBtn').style.display = 'none';
+  showToast('Déconnecté avec succès.', '✅');
+}
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('section').forEach(sec => {
+    if (sec.id === 'login') return;
+    const top = sec.offsetTop;
+    if (pageYOffset >= top - 100) { current = sec.getAttribute('id'); }
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) {
+      a.classList.add('active');
+    }
+  });
+});
+
+// ---- TOAST ----
+function showToast(msg, icon = '✅') {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastIcon').textContent = icon;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ---- LIKE ----
+function toggleLike(btn) {
+  const span = btn.querySelector('span');
+  const num = parseInt(span.textContent);
+  const liked = btn.classList.toggle('liked');
+  span.textContent = (liked ? num + 1 : num - 1) + ' J\'aime';
+  if (liked) showToast('Vous avez aimé ce contenu !', '❤️');
+}
+
+// ---- REPLY ----
+function toggleReply(btn) {
+  const card = btn.closest('.temo-card');
+  // simple inline form
+  let existing = card.querySelector('.inline-reply');
+  if (existing) { existing.remove(); return; }
+  const div = document.createElement('div');
+  div.className = 'inline-reply reply-input-row';
+  div.style.marginTop = '0.75rem';
+  div.innerHTML = `<input class="reply-input" placeholder="Votre commentaire…" /><button class="reply-send" onclick="sendInlineReply(this)">Envoyer</button>`;
+  card.querySelector('.temo-actions').after(div);
+}
+
+function sendInlineReply(btn) {
+  const input = btn.previousElementSibling;
+  if (!input.value.trim()) return;
+  showToast('Commentaire publié !', '💬');
+  btn.closest('.inline-reply').remove();
+}
+
+function showReplyBox(btn) {
+  const card = btn.closest('.comment-card');
+  const replies = card.querySelector('.replies');
+  replies.style.display = replies.style.display === 'none' ? 'block' : 'none';
+}
+
+function sendReply(btn) {
+  const input = btn.previousElementSibling;
+  if (!input.value.trim()) return;
+  const replies = btn.closest('.replies');
+  const div = document.createElement('div');
+  div.className = 'reply-card';
+  div.innerHTML = `<div style="font-size:0.8rem;font-weight:600;margin-bottom:0.35rem">Vous</div><p style="font-size:0.85rem;color:#555">${input.value}</p>`;
+  replies.insertBefore(div, btn.closest('.reply-input-row'));
+  input.value = '';
+  showToast('Réponse publiée !', '💬');
+}
+
+// ---- TÉMOIGNAGE ----
+function submitTemo() {
+  const prenom = document.getElementById('temoPrenom').value.trim();
+  const texte = document.getElementById('temoText').value.trim();
+  if (!prenom || !texte) { showToast('Veuillez remplir au moins votre prénom et témoignage.', '⚠️'); return; }
+  const ville = document.getElementById('temoVille').value || 'Lieu inconnu';
+  const profil = document.getElementById('temoProfil').value || 'Membre';
+  const colors = ['av-rose','av-teal','av-gold','av-purple'];
+  const color = colors[Math.floor(Math.random()*colors.length)];
+  const card = document.createElement('div');
+  card.className = 'temo-card';
+  card.style.animation = 'fadeUp 0.5s ease both';
+  card.innerHTML = `
+    <div class="temo-header">
+      <div class="avatar ${color}">${prenom[0].toUpperCase()}</div>
+      <div class="temo-meta">
+        <div class="temo-name">${prenom}</div>
+        <div class="temo-info">${profil} · ${ville} · à l'instant</div>
+      </div>
+    </div>
+    <p class="temo-text">${texte}</p>
+    <div class="temo-actions">
+      <button class="temo-btn like-btn" onclick="toggleLike(this)">❤️ <span>0 J'aime</span></button>
+      <button class="temo-btn" onclick="toggleReply(this)">💬 Commenter</button>
+    </div>`;
+  document.getElementById('temoList').prepend(card);
+  document.getElementById('temoPrenom').value = '';
+  document.getElementById('temoVille').value = '';
+  document.getElementById('temoText').value = '';
+  document.getElementById('temoProfil').value = '';
+  const msg = document.getElementById('temoSuccess');
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 4000);
+  showToast('Témoignage publié ! Merci 🎉', '✨');
+}
+
+// ---- COMMENTAIRES ----
+function addComment() {
+  const prenom = document.getElementById('expPrenom').value.trim();
+  const texte = document.getElementById('expText').value.trim();
+  if (!prenom || !texte) { showToast('Veuillez remplir votre prénom et votre expérience.', '⚠️'); return; }
+  const theme = document.getElementById('expTheme').value || '🌐 Société';
+  const colors = ['av-rose','av-teal','av-gold','av-purple'];
+  const color = colors[Math.floor(Math.random()*colors.length)];
+  const card = document.createElement('div');
+  card.className = 'comment-card';
+  card.style.animation = 'fadeUp 0.4s ease both';
+  card.innerHTML = `
+    <div class="comment-header">
+      <div class="avatar ${color}" style="width:40px;height:40px;font-size:1rem">${prenom[0].toUpperCase()}</div>
+      <div><div class="temo-name">${prenom}</div><div class="comment-time">${theme} · à l'instant</div></div>
+    </div>
+    <p class="comment-text">${texte}</p>
+    <div class="temo-actions" style="padding-top:0.75rem;border-top:1px solid #f0edf8;margin-top:0.75rem">
+      <button class="temo-btn like-btn" onclick="toggleLike(this)">❤️ <span>0 J'aime</span></button>
+      <button class="temo-btn" onclick="showReplyBox(this)">💬 Répondre</button>
+    </div>
+    <div class="replies" style="display:none">
+      <div class="reply-input-row"><input class="reply-input" placeholder="Votre réponse…"/><button class="reply-send" onclick="sendReply(this)">Envoyer</button></div>
+    </div>`;
+  document.getElementById('commentsList').prepend(card);
+  document.getElementById('expPrenom').value = '';
+  document.getElementById('expText').value = '';
+  document.getElementById('expTheme').value = '';
+  showToast('Expérience partagée ! Merci 🌟', '🌍');
+}
+
+// ---- QUIZ ----
+const questions = [
+  {
+    q: "Selon l'ONU, quel pourcentage des parlements mondiaux sont composés de femmes ?",
+    opts: ["Moins de 5 %", "Environ 10 %", "Environ 26 %", "Plus de 50 %"],
+    ans: 2,
+    exp: "En 2023, les femmes représentaient environ 26 % des membres des parlements nationaux dans le monde, un chiffre encore trop faible malgré les progrès."
+  },
+  {
+    q: "Qu'est-ce que le 'plafond de verre' ?",
+    opts: ["Une technique architecturale", "Une barrière invisible limitant la progression des femmes", "Un concept mathématique", "Un programme gouvernemental"],
+    ans: 1,
+    exp: "Le 'plafond de verre' désigne les obstacles invisibles (préjugés, discrimination) qui empêchent les femmes d'atteindre les postes les plus élevés."
+  },
+  {
+    q: "En moyenne, combien gagne une femme pour 1 euro gagné par un homme en Europe ?",
+    opts: ["0.99 €", "0.87 €", "0.70 €", "0.60 €"],
+    ans: 1,
+    exp: "L'écart salarial non ajusté en Europe est d'environ 13%, soit environ 0,87€ pour chaque euro gagné par un homme, variant selon les pays."
+  },
+  {
+    q: "Quelle convention internationale protège les droits des femmes ?",
+    opts: ["La Convention de Genève", "La CEDAW (1979)", "Le Traité de Lisbonne", "La Charte de l'Atlantique"],
+    ans: 1,
+    exp: "La CEDAW (Convention sur l'élimination de toutes les formes de discrimination à l'égard des femmes) adoptée en 1979 est le principal traité international sur les droits des femmes."
+  },
+  {
+    q: "Quel Objectif de Développement Durable (ODD) de l'ONU concerne l'égalité des sexes ?",
+    opts: ["ODD 3", "ODD 5", "ODD 10", "ODD 16"],
+    ans: 1,
+    exp: "L'ODD 5 vise spécifiquement à 'Parvenir à l'égalité des sexes et autonomiser toutes les femmes et les filles' d'ici 2030."
+  }
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function initQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const progress = (currentQ / questions.length) * 100;
+  document.getElementById('quizProgress').style.width = progress + '%';
+  document.getElementById('quizContent').innerHTML = `
+    <div class="quiz-counter">Question ${currentQ + 1} sur ${questions.length}</div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i) => `<button class="quiz-opt" onclick="answer(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-next" id="quizNext">
+      <button class="btn-primary" onclick="nextQ()" style="width:100%;justify-content:center">
+        ${currentQ < questions.length - 1 ? 'Question suivante →' : 'Voir mes résultats 🎉'}
+      </button>
+    </div>`;
+  answered = false;
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const opts = document.querySelectorAll('.quiz-opt');
+  const fb = document.getElementById('quizFeedback');
+  opts[q.ans].classList.add('correct');
+  if (idx === q.ans) {
+    score++;
+    fb.className = 'quiz-feedback feedback-correct';
+    fb.textContent = '✅ Correct ! ' + q.exp;
+  } else {
+    opts[idx].classList.add('wrong');
+    fb.className = 'quiz-feedback feedback-wrong';
+    fb.textContent = '❌ Pas tout à fait. ' + q.exp;
+  }
+  fb.style.display = 'block';
+  document.getElementById('quizNext').style.display = 'block';
+  opts.forEach(o => o.style.pointerEvents = 'none');
+}
+
+function nextQ() {
+  currentQ++;
+  if (currentQ >= questions.length) showResult();
+  else renderQuestion();
+}
+
+function showResult() {
+  document.getElementById('quizProgress').style.width = '100%';
+  const pct = Math.round((score / questions.length) * 100);
+  let badge, msg;
+  if (pct === 100) { badge = '🏆 Expert·e de l\'égalité !'; msg = 'Extraordinaire ! Vous maîtrisez parfaitement les enjeux de l\'égalité des sexes.'; }
+  else if (pct >= 60) { badge = '🌟 Allié·e engagé·e !'; msg = 'Bravo ! Vous avez de solides connaissances. Continuez à vous informer !'; }
+  else { badge = '🌱 En chemin !'; msg = 'Chaque apprentissage compte. Explorez notre section Conseils pour aller plus loin !'; }
+
+  document.getElementById('quizContent').innerHTML = `
+    <div class="quiz-result">
+      <div class="quiz-score">${score}/${questions.length}</div>
+      <div class="quiz-score-label">${pct}% de bonnes réponses</div>
+      <div class="quiz-badge">${badge}</div>
+      <p style="color:rgba(255,255,255,0.7);margin-bottom:2rem;line-height:1.6">${msg}</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="initQuiz()">🔄 Recommencer</button>
+        <button class="btn-outline" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7)" onclick="window.location.href='#conseils'">💡 Voir les conseils</button>
+      </div>
+    </div>`;
+}
+
+// Init
+initQuiz();
+</script>
+</body>
+</html>
